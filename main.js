@@ -97,3 +97,71 @@ function getIncompleteTodos() {
 
 //getUsersFields();
 //getIncompleteTodos();
+
+
+// async/await
+async function getPostsAsync() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts"
+    );
+
+    const posts = await response.json();
+
+    let result = posts.sort(
+        (a, b) => b.title.length - a.title.length
+    );
+
+    console.log(result);
+}
+
+async function getCommentsAsync() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/comments"
+    );
+
+    const comments = await response.json();
+
+    let result = comments.sort(
+        (a, b) => a.name.localeCompare(b.name)
+    );
+
+    console.log(result);
+}
+
+async function getUsersAsync() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/users"
+    );
+
+    const users = await response.json();
+
+    let result = users.map((user) => ({
+        id: user.id,
+        name: user.name,
+        username: user.username,
+        email: user.email,
+        phone: user.phone
+    }));
+
+    console.log(result);
+}
+
+async function getIncompleteAsync() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/todos"
+    );
+
+    const todos = await response.json();
+
+    let result = todos.filter(
+        (todo) => !todo.completed
+    );
+
+    console.log(result);
+}
+
+
+//getPostsAsync();
+//getCommentsAsync();
+//getUsersAsync();
+//getIncompleteAsync();
