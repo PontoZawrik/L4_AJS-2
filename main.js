@@ -60,3 +60,40 @@ function getComments() {
 
 
 // Promise
+function getDataPromise(url) {
+    return fetch(url)
+        .then((response) => response.json());
+}
+
+function getUsersFields() {
+    getDataPromise(
+        "https://jsonplaceholder.typicode.com/users"
+    )
+    .then((users) => {
+        let result = users.map((user) => ({
+            id: user.id,
+            name: user.name,
+            username: user.username,
+            email: user.email,
+            phone: user.phone
+        }));
+
+        console.log(result);
+    });
+}
+
+function getIncompleteTodos() {
+    getDataPromise(
+        "https://jsonplaceholder.typicode.com/todos"
+    )
+    .then((todos) => {
+        let result = todos.filter(
+            (todo) => !todo.completed
+        );
+
+        console.log(result);
+    });
+}
+
+//getUsersFields();
+//getIncompleteTodos();
